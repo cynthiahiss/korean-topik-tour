@@ -1,0 +1,141 @@
+// 第 1 章「基礎自我介紹」第 3 單元：職業與身邊的東西
+import type { Unit, Vocab, GrammarPoint, Question, DialogueLine } from './types'
+
+const vocab: Vocab[] = [
+  { id: 'v13_haksaeng', ko: '학생', zh: '學生', pos: '名詞', rom: 'haksaeng', confuse: ['학셍', '악생', '학쌩'] },
+  { id: 'v13_daehaksaeng', ko: '대학생', zh: '大學生', pos: '名詞', rom: 'daehaksaeng', confuse: ['대학셍', '데학생', '대학쌩'] },
+  { id: 'v13_hoesawon', ko: '회사원', zh: '上班族、公司職員', pos: '名詞', rom: 'hoesawon', confuse: ['회사언', '훼사원', '회싸원'] },
+  { id: 'v13_seonsaengnim', ko: '선생님', zh: '老師', pos: '名詞', rom: 'seonsaengnim', confuse: ['선생임', '선샘님', '선생닙'] },
+  { id: 'v13_uisa', ko: '의사', zh: '醫生', pos: '名詞', rom: 'uisa', confuse: ['으사', '의싸', '위사'] },
+  { id: 'v13_jigeop', ko: '직업', zh: '職業', pos: '名詞', rom: 'jigeop', confuse: ['지겁', '직엄', '짓업'] },
+  { id: 'v13_igeo', ko: '이거', zh: '這個（靠近我）', pos: '代名詞', rom: 'igeo', confuse: ['이고', '이꺼', '이커'] },
+  { id: 'v13_geugeo', ko: '그거', zh: '那個（靠近對方）', pos: '代名詞', rom: 'geugeo', confuse: ['그고', '구거', '그꺼'] },
+  { id: 'v13_jeogeo', ko: '저거', zh: '那個（離兩人都遠）', pos: '代名詞', rom: 'jeogeo', confuse: ['저고', '조거', '처거'] },
+  { id: 'v13_chaek', ko: '책', zh: '書', pos: '名詞', rom: 'chaek', confuse: ['첵', '채', '잭'] },
+  { id: 'v13_gongchaek', ko: '공책', zh: '筆記本', pos: '名詞', rom: 'gongchaek', confuse: ['공첵', '곤책', '공채'] },
+  { id: 'v13_yeonpil', ko: '연필', zh: '鉛筆', pos: '名詞', rom: 'yeonpil', confuse: ['연삘', '연빌', '엔필'] },
+  { id: 'v13_gabang', ko: '가방', zh: '包包、書包', pos: '名詞', rom: 'gabang', confuse: ['까방', '가반', '거방'] },
+  { id: 'v13_haendeupon', ko: '핸드폰', zh: '手機', pos: '名詞', rom: 'haendeupon', confuse: ['헨드폰', '핸드펀', '핸두폰'] },
+  { id: 'v13_usan', ko: '우산', zh: '雨傘', pos: '名詞', rom: 'usan', confuse: ['우싼', '오산', '우상'] },
+  { id: 'v13_chingu', ko: '친구', zh: '朋友', pos: '名詞', rom: 'chingu', confuse: ['친고', '칭구', '진구'] },
+]
+
+const grammar: GrammarPoint[] = [
+  {
+    id: 'g13_anieyo', pattern: 'N이／가 아니에요', zh: '「不是…」',
+    nuance: '否定「是」的時候不用 이에요／예요，而是「N이／가 아니에요」。前面的名詞要接主格助詞：有收尾音接 이（학생이 아니에요），沒有收尾音接 가（의사가 아니에요）。正式的합니다體是 아닙니다（唸 [아님니다]）。連音：학생이 唸 [학쌩이]、선생님이 唸 [선생니미]。回答「是不是」的問題時，先說 네（是）或 아니요（不是），再接完整句子：아니요, 학생이 아니에요. 회사원이에요.',
+    breakdown: [{ part: '名詞（有收尾音）+ 이 아니에요', zh: '학생이 아니에요' }, { part: '名詞（沒有收尾音）+ 가 아니에요', zh: '의사가 아니에요' }, { part: '아닙니다', zh: '正式說法' }],
+    examples: [
+      { ko: '저는 학생이 아니에요.', zh: '我不是學生。' },
+      { ko: '민수 씨는 의사가 아니에요.', zh: '民秀不是醫生。' },
+      { ko: '이거 제 우산이 아니에요.', zh: '這不是我的雨傘。' },
+      { ko: '저는 선생님이 아닙니다.', zh: '我不是老師。（正式）' },
+    ],
+    mistakes: ['아니에요 不要寫成 아니예요。', '收尾音決定助詞：학생가 아니에요（×）→ 학생이 아니에요（○）；의사이 아니에요（×）→ 의사가 아니에요（○）。', '不要說 학생 아니에요이에요：아니에요 本身就是句尾，不用再加 이에요。'],
+  },
+  {
+    id: 'g13_igeo', pattern: '이거／그거／저거 뭐예요?', zh: '這個／那個是什麼？（近・中・遠）',
+    nuance: '韓文的指示詞分三種距離：이거＝靠近「我（說話的人）」的東西；그거＝靠近「你（聽的人）」的東西；저거＝離我們兩個都遠、看得到的東西。中文都可以說「那個」，但韓文要分清楚 그거 和 저거。所以對方拿著東西問 이거 뭐예요?，你要回答 그거…（那個在你手上）。이거／그거／저거 是口語，書面或正式說法是 이것／그것／저것。日常口語常省略助詞：이거 뭐예요?（這是什麼？）。',
+    breakdown: [{ part: '이거', zh: '這個（靠近我）' }, { part: '그거', zh: '那個（靠近你）' }, { part: '저거', zh: '那個（遠處）' }, { part: '뭐예요?', zh: '是什麼？' }],
+    examples: [
+      { ko: '이거 뭐예요? — 그거 공책이에요.', zh: '這是什麼？——那是筆記本。' },
+      { ko: '그거 핸드폰이에요?', zh: '那個（你手上的）是手機嗎？' },
+      { ko: '저거는 우산이에요.', zh: '那個（遠處的）是雨傘。' },
+    ],
+    mistakes: ['對方手上的東西用 그거，不是 저거。', '對方問 이거 뭐예요?（指他手上的），你回答要換成 그거…。', '그거 不要寫成 그꺼：雖然有時聽起來比較用力，拼字是 거。'],
+  },
+  {
+    id: 'g13_do', pattern: 'N도', zh: '「…也」',
+    nuance: '도＝也，直接接在名詞後面，不管有沒有收尾音都用 도。도 會「取代」은／는、이／가，不能疊在一起：저는 → 저도、가방이 → 가방도。例如：지민 씨는 대학생이에요. 저도 대학생이에요.（智敏是大學生，我也是大學生。）否定句也可以用：저도 의사가 아니에요.（我也不是醫生。）',
+    breakdown: [{ part: '名詞 + 도', zh: '…也' }, { part: '저도', zh: '我也（取代 저는）' }],
+    examples: [
+      { ko: '저도 학생이에요.', zh: '我也是學生。' },
+      { ko: '이거도 책이에요?', zh: '這個也是書嗎？' },
+      { ko: '민수 씨도 회사원이에요.', zh: '民秀也是上班族。' },
+    ],
+    mistakes: ['도 取代 는，不能說 저는도 或 저도는。', '도 要緊貼名詞寫：저도（○）저 도（×）。', '「也」放在名詞後，不是放在句尾：저도 학생이에요（○）。'],
+  },
+]
+
+const dialogue: DialogueLine[] = [
+  { speaker: '지민', ko: '린 씨, 이거 뭐예요?', zh: '小林，這是什麼？（智敏拿起桌上的東西）' },
+  { speaker: '你', ko: '그거 책이에요.', zh: '那是書。' },
+  { speaker: '지민', ko: '저거는 뭐예요?', zh: '那個（遠處的）是什麼？' },
+  { speaker: '你', ko: '저거는 우산이에요.', zh: '那個是雨傘。' },
+  { speaker: '지민', ko: '린 씨는 학생이에요?', zh: '小林是學生嗎？' },
+  { speaker: '你', ko: '아니요, 학생이 아니에요. 회사원이에요.', zh: '不是，我不是學生，我是上班族。' },
+  { speaker: '지민', ko: '아, 그래요? 저도 학생이 아니에요. 의사예요.', zh: '啊，是嗎？我也不是學生，我是醫生。' },
+  { speaker: '你', ko: '와, 의사예요? 멋있어요!', zh: '哇，是醫生啊？好厲害！' },
+]
+
+const questions: Question[] = [
+  // 填空
+  { id: 'q1_3_f1', type: 'fill', kind: 'grammar', itemRef: 'g13_anieyo', grammarId: 'g13_anieyo',
+    prompt: '저는 학생______ 아니에요.\n（我不是學生。）', options: ['이', '가', '은', '도'], answer: '이',
+    explain: '학생 有收尾音 ㅇ，接 이：학생이 아니에요。' },
+  { id: 'q1_3_f2', type: 'fill', kind: 'grammar', itemRef: 'g13_anieyo', grammarId: 'g13_anieyo',
+    prompt: '저는 의사______ 아니에요.\n（我不是醫生。）', options: ['가', '이', '는', '도'], answer: '가',
+    explain: '의사 是母音結尾，接 가：의사가 아니에요。' },
+  { id: 'q1_3_f3', type: 'fill', kind: 'grammar', itemRef: 'g13_igeo', grammarId: 'g13_igeo',
+    prompt: '______ 책이에요.\n（這（我手上的）是書。）', options: ['이거', '그거', '저거', '뭐'], answer: '이거',
+    explain: '靠近自己的東西用 이거。' },
+  { id: 'q1_3_f4', type: 'fill', kind: 'grammar', itemRef: 'g13_igeo', grammarId: 'g13_igeo',
+    prompt: '저거 ______예요?\n（那個是什麼？）', options: ['뭐', '어느', '이거', '도'], answer: '뭐',
+    explain: '뭐예요?＝是什麼？' },
+  { id: 'q1_3_f5', type: 'fill', kind: 'grammar', itemRef: 'g13_do', grammarId: 'g13_do',
+    prompt: '지민 씨는 대학생이에요. 저______ 대학생이에요.\n（智敏是大學生，我也是大學生。）', options: ['도', '는', '이', '가'], answer: '도',
+    explain: '「也」用 도，取代 는：저도。' },
+  { id: 'q1_3_f6', type: 'fill', kind: 'vocab', itemRef: 'v13_jigeop', grammarId: 'g13_anieyo',
+    prompt: '______이 뭐예요?\n（你的職業是什麼？）', options: ['직업', '친구', '우산', '가방'], answer: '직업',
+    explain: '직업＝職業，직업이 뭐예요?＝職業是什麼？唸 [지거비 뭐예요]。' },
+  // 重組
+  { id: 'q1_3_o1', type: 'order', kind: 'sentence', itemRef: 'q1_3_o1', grammarId: 'g13_anieyo',
+    prompt: '我不是上班族。', tokens: ['저는', '회사원이', '아니에요.', '회사원가'], answerOrder: [['저는', '회사원이', '아니에요.']],
+    explain: '회사원 有收尾音 ㄴ，接 이：회사원이 아니에요。' },
+  { id: 'q1_3_o2', type: 'order', kind: 'sentence', itemRef: 'q1_3_o2', grammarId: 'g13_igeo',
+    prompt: '那個（遠處的）是什麼？', tokens: ['저거', '뭐예요?', '그거'], answerOrder: [['저거', '뭐예요?']],
+    explain: '離兩個人都遠的東西用 저거；그거 是靠近對方的東西。' },
+  { id: 'q1_3_o3', type: 'order', kind: 'sentence', itemRef: 'q1_3_o3', grammarId: 'g13_do',
+    prompt: '我也是學生。', tokens: ['저도', '학생이에요.', '저는도'], answerOrder: [['저도', '학생이에요.']],
+    explain: '도 取代 는，不能說 저는도。' },
+  { id: 'q1_3_o4', type: 'order', kind: 'sentence', itemRef: 'q1_3_o4', grammarId: 'g13_igeo',
+    prompt: '這是朋友的包包。', tokens: ['이거', '친구', '가방이에요.', '가방예요.'], answerOrder: [['이거', '친구', '가방이에요.']],
+    explain: '名詞直接連在一起就有「…的」的意思：친구 가방＝朋友的包包；가방 有收尾音接 이에요。' },
+  // 聽句子
+  { id: 'q1_3_l1', type: 'listenSentence', kind: 'listening', itemRef: 'q1_3_l1', grammarId: 'g13_igeo',
+    prompt: '이거 뭐예요?', say: '이거 뭐예요?',
+    options: ['這是什麼？', '那是誰？', '這是書。', '那個也是嗎？'], answer: '這是什麼？',
+    explain: '이거＝這個，뭐예요?＝是什麼？' },
+  { id: 'q1_3_l2', type: 'listenSentence', kind: 'listening', itemRef: 'q1_3_l2', grammarId: 'g13_igeo',
+    prompt: '그거 핸드폰이에요.', say: '그거 핸드폰이에요.',
+    options: ['那是手機。', '這是手機嗎？', '那是雨傘。', '那不是手機。'], answer: '那是手機。',
+    explain: '그거＝那個（靠近對方），핸드폰＝手機。' },
+  { id: 'q1_3_l3', type: 'listenSentence', kind: 'listening', itemRef: 'q1_3_l3', grammarId: 'g13_anieyo',
+    prompt: '저는 의사가 아니에요.', say: '저는 의사가 아니에요.',
+    options: ['我不是醫生。', '我是醫生。', '我也是醫生。', '你是醫生嗎？'], answer: '我不是醫生。',
+    explain: '의사가 아니에요＝不是醫生。' },
+  { id: 'q1_3_l4', type: 'listenSentence', kind: 'listening', itemRef: 'q1_3_l4', grammarId: 'g13_do',
+    prompt: '민수 씨도 회사원이에요.', say: '민수 씨도 회사원이에요.',
+    options: ['民秀也是上班族。', '民秀不是上班族。', '民秀是大學生。', '民秀是老師。'], answer: '民秀也是上班族。',
+    explain: '씨도＝（某人）也，회사원＝上班族。' },
+  // 回應
+  { id: 'q1_3_r1', type: 'reply', kind: 'sentence', itemRef: 'q1_3_r1', grammarId: 'g13_igeo',
+    prompt: '지민: 이거 뭐예요?', say: '지민: 이거 뭐예요?',
+    options: ['그거 우산이에요.', '저는 우산이에요.', '저거도 뭐예요?', '네, 반가워요.'], answer: '그거 우산이에요.',
+    explain: '智敏問「這個（她手上的）」，對你來說是靠近對方的東西，所以回答用 그거。' },
+  { id: 'q1_3_r2', type: 'reply', kind: 'sentence', itemRef: 'q1_3_r2', grammarId: 'g13_anieyo',
+    prompt: '민수: 린 씨는 선생님이에요?', say: '민수: 린 씨는 선생님이에요?',
+    options: ['아니요, 선생님이 아니에요.', '아니요, 선생님가 아니에요.', '네, 선생님이 아니에요.', '그거 선생님이에요.'], answer: '아니요, 선생님이 아니에요.',
+    explain: '否定時先說 아니요；선생님 有收尾音，接 이 아니에요。' },
+  { id: 'q1_3_r3', type: 'reply', kind: 'sentence', itemRef: 'q1_3_r3', grammarId: 'g13_do',
+    prompt: '유키: 저는 회사원이에요.', say: '유키: 저는 회사원이에요.',
+    options: ['저도 회사원이에요.', '저는도 회사원이에요.', '저도 회사원가 아니에요.', '이거 회사원이에요.'], answer: '저도 회사원이에요.',
+    explain: '「我也是」用 저도；도 取代 는。' },
+]
+
+export const UNIT_1_3: Unit = {
+  id: 'u1-3', chapter: 1, no: 3, title: '職業與身邊的東西', titleEn: '이거 뭐예요?', scene: '語學堂・下課時間',
+  vocab, grammar, dialogue,
+  quickCheck: [questions[0], questions[1]],
+  questions,
+}

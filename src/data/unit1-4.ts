@@ -1,0 +1,141 @@
+// 第 1 章「基礎自我介紹」第 4 單元：數字、年齡與電話
+import type { Unit, Vocab, GrammarPoint, Question, DialogueLine } from './types'
+
+const vocab: Vocab[] = [
+  { id: 'v14_sam', ko: '삼', zh: '三（漢字數詞）', pos: '數詞', rom: 'sam', confuse: ['쌈', '삶', '산'] },
+  { id: 'v14_yuk', ko: '육', zh: '六（漢字數詞）', pos: '數詞', rom: 'yuk', confuse: ['륙', '욱', '윽'] },
+  { id: 'v14_sip', ko: '십', zh: '十（漢字數詞）', pos: '數詞', rom: 'sip', confuse: ['씹', '싶', '쉽'] },
+  { id: 'v14_gong', ko: '공', zh: '零（唸號碼時）', pos: '數詞', rom: 'gong', confuse: ['꽁', '곤', '콩'] },
+  { id: 'v14_hana', ko: '하나', zh: '一（固有數詞）', pos: '數詞', rom: 'hana', confuse: ['한아', '하너', '허나'] },
+  { id: 'v14_dul', ko: '둘', zh: '二（固有數詞）', pos: '數詞', rom: 'dul', confuse: ['뚤', '툴', '들'] },
+  { id: 'v14_set', ko: '셋', zh: '三（固有數詞）', pos: '數詞', rom: 'set', confuse: ['셌', '섿', '샛'] },
+  { id: 'v14_net', ko: '넷', zh: '四（固有數詞）', pos: '數詞', rom: 'net', confuse: ['넫', '냇', '넸'] },
+  { id: 'v14_daseot', ko: '다섯', zh: '五（固有數詞）', pos: '數詞', rom: 'daseot', confuse: ['다섣', '다섰', '따섯'] },
+  { id: 'v14_seumul', ko: '스물', zh: '二十（固有數詞）', pos: '數詞', rom: 'seumul', confuse: ['스믈', '수물', '스뭘'] },
+  { id: 'v14_sal', ko: '살', zh: '歲', pos: '量詞', rom: 'sal', confuse: ['쌀', '설', '샬'] },
+  { id: 'v14_myeot', ko: '몇', zh: '幾、多少', pos: '冠形詞', rom: 'myeot', confuse: ['몃', '멷', '멸'] },
+  { id: 'v14_nai', ko: '나이', zh: '年紀、年齡', pos: '名詞', rom: 'nai', confuse: ['나히', '너이', '라이'] },
+  { id: 'v14_jeonhwabeonho', ko: '전화번호', zh: '電話號碼', pos: '名詞', rom: 'jeonhwabeonho', confuse: ['저놔번호', '전화번오', '전와번호'] },
+  { id: 'v14_beon', ko: '번', zh: '號（號碼）', pos: '量詞', rom: 'beon', confuse: ['뻔', '펀', '본'] },
+  { id: 'v14_saengil', ko: '생일', zh: '生日', pos: '名詞', rom: 'saengil', confuse: ['셍일', '생닐', '새일'] },
+]
+
+const grammar: GrammarPoint[] = [
+  {
+    id: 'g14_sino', pattern: '漢字數詞：일 이 삼 사 오 육 칠 팔 구 십・電話號碼', zh: '漢字數詞與唸電話號碼',
+    nuance: '韓文有兩套數字。「漢字數詞」唸法和中文、台語很像：일(1) 이(2) 삼(3) 사(4) 오(5) 육(6) 칠(7) 팔(8) 구(9) 십(10)，十一是 십일、二十是 이십。電話號碼、號碼、價錢、日期都用漢字數詞。唸電話號碼時一個數字一個數字唸，0 習慣唸 공（很少唸 영），中間的「-」唸 에：010-1234-5678 → 공일공에 일이삼사에 오육칠팔。注意發音：십육(16) 會唸成 [심뉵]（加 ㄴ 音＋鼻音化），但拼字一定寫 육。號碼後面接 이에요／예요 時看最後一個數字：팔(8) 有收尾音 → 팔이에요；사(4) 沒有 → 사예요。',
+    breakdown: [{ part: '일 이 삼 사 오', zh: '1 2 3 4 5' }, { part: '육 칠 팔 구 십', zh: '6 7 8 9 10' }, { part: '공', zh: '0（唸號碼時）' }, { part: '에', zh: '號碼中間的「-」' }],
+    examples: [
+      { ko: '전화번호는 공일공에 삼사오육에 칠팔구공이에요.', zh: '電話號碼是 010-3456-7890。' },
+      { ko: '일, 이, 삼, 사, 오, 육, 칠, 팔, 구, 십.', zh: '一、二、三、四、五、六、七、八、九、十。' },
+      { ko: '십 번이에요.', zh: '是十號。' },
+    ],
+    mistakes: ['電話號碼的 0 習慣唸 공（영 比較少用），不要用固有數詞。', '號碼中間的「-」唸 에，不要唸 이（이 是 2）。', '電話號碼不能用固有數詞：하나둘셋（×）→ 일이삼（○）。'],
+  },
+  {
+    id: 'g14_native', pattern: '固有數詞 + 살：한 살・두 살・세 살・네 살・스무 살', zh: '用固有數詞說年齡',
+    nuance: '另一套是韓國本來的「固有數詞」：하나(1) 둘(2) 셋(3) 넷(4) 다섯(5) 여섯(6) 일곱(7) 여덟(8) 아홉(9) 열(10) … 스물(20)。年齡、東西的個數要用固有數詞＋量詞。重點：1～4 和 20 接量詞時會縮短：하나→한、둘→두、셋→세、넷→네、스물→스무，所以是 한 살、두 살、세 살、네 살、스무 살；21 以上又變回 스물 開頭：스물한 살、스물두 살。5 以上不變：다섯 살。數字和量詞之間要空一格（스무 살）。發音：몇 살 唸 [멷쌀]，살 前面常變緊音。補充：二〇二三年起韓國法律上統一用「滿歲（만 나이）」，日常也越來越常用。',
+    breakdown: [{ part: '한／두／세／네', zh: '1～4 接量詞時的形態' }, { part: '스무', zh: '20 接量詞時的形態' }, { part: '살', zh: '歲（量詞）' }],
+    examples: [
+      { ko: '저는 스물다섯 살이에요.', zh: '我二十五歲。' },
+      { ko: '민수 씨는 스무 살이에요.', zh: '民秀二十歲。' },
+      { ko: '하나, 둘, 셋, 넷, 다섯!', zh: '一、二、三、四、五！' },
+      { ko: '아이는 세 살이에요.', zh: '孩子三歲。' },
+    ],
+    mistakes: ['年齡用固有數詞：이십오 살（×）→ 스물다섯 살（○）。', '1～4 和 20 要縮短：셋 살（×）→ 세 살（○）；스물 살（×）→ 스무 살（○）。', '21 歲是 스물한 살，不是 스무한 살。'],
+  },
+  {
+    id: 'g14_myeot', pattern: '몇 살이에요?／전화번호가 몇 번이에요?', zh: '問年齡與電話號碼',
+    nuance: '몇＝幾、多少，放在量詞前面：몇 살（幾歲）、몇 번（幾號）。몇 살이에요? 適合問同輩或年紀比你小的人；對長輩或剛認識、比較需要客氣的人，可以說 나이가 어떻게 되세요?（請問您貴庚？）。問電話號碼說 전화번호가 몇 번이에요?，回答時直接唸號碼＋이에요／예요。發音：몇 살 [멷쌀]、몇 번 [멷뻔]，몇 的 ㅊ 收尾唸成 ㄷ，後面的子音變緊音。韓國人很在意年齡，因為它決定說話的禮貌程度，所以初次見面常會問。',
+    breakdown: [{ part: '몇', zh: '幾' }, { part: '살이에요?', zh: '…歲呢？' }, { part: '전화번호가', zh: '電話號碼（主詞）' }, { part: '몇 번이에요?', zh: '是幾號？' }],
+    examples: [
+      { ko: '몇 살이에요? — 스물두 살이에요.', zh: '你幾歲？——二十二歲。' },
+      { ko: '전화번호가 몇 번이에요? — 공일공에 일이삼사에 오육칠팔이에요.', zh: '電話號碼幾號？——010-1234-5678。' },
+      { ko: '나이가 어떻게 되세요?', zh: '請問您幾歲？（客氣）' },
+    ],
+    mistakes: ['問年齡要說 몇 살，不是 뭐 살。', '「幾號」是 몇 번，不是 몇 살。', '몇 的收尾音是 ㅊ，不要寫成 몃。'],
+  },
+]
+
+const dialogue: DialogueLine[] = [
+  { speaker: '민수', ko: '린 씨, 몇 살이에요?', zh: '小林，你幾歲？' },
+  { speaker: '你', ko: '스물여섯 살이에요. 민수 씨는 몇 살이에요?', zh: '二十六歲。民秀幾歲？' },
+  { speaker: '민수', ko: '저는 스물네 살이에요.', zh: '我二十四歲。' },
+  { speaker: '你', ko: '아, 그래요? 민수 씨, 전화번호가 몇 번이에요?', zh: '啊，是嗎？民秀，你的電話號碼幾號？' },
+  { speaker: '민수', ko: '공일공에 이칠삼일에 팔오육사예요.', zh: '010-2731-8564。' },
+  { speaker: '你', ko: '공일공에 이칠삼일에 팔오육사. 맞아요?', zh: '010-2731-8564，對嗎？' },
+  { speaker: '민수', ko: '네, 맞아요. 또 만나요!', zh: '對，沒錯。下次見！' },
+  { speaker: '你', ko: '네, 또 만나요!', zh: '好，下次見！' },
+]
+
+const questions: Question[] = [
+  // 填空
+  { id: 'q1_4_f1', type: 'fill', kind: 'grammar', itemRef: 'g14_native', grammarId: 'g14_native',
+    prompt: '저는 ______ 살이에요.\n（我二十歲。）', options: ['스무', '스물', '이십', '둘'], answer: '스무',
+    explain: '年齡用固有數詞；스물（20）接量詞 살 時縮短成 스무：스무 살。' },
+  { id: 'q1_4_f2', type: 'fill', kind: 'grammar', itemRef: 'g14_native', grammarId: 'g14_native',
+    prompt: '아이는 ______ 살이에요.\n（孩子三歲。）', options: ['세', '셋', '삼', '사'], answer: '세',
+    explain: '셋（3）接量詞時變成 세：세 살。' },
+  { id: 'q1_4_f3', type: 'fill', kind: 'grammar', itemRef: 'g14_myeot', grammarId: 'g14_myeot',
+    prompt: '______ 살이에요?\n（你幾歲？）', options: ['몇', '뭐', '어느', '번'], answer: '몇',
+    explain: '몇＝幾，몇 살＝幾歲，唸 [멷쌀]。' },
+  { id: 'q1_4_f4', type: 'fill', kind: 'vocab', itemRef: 'v14_beon', grammarId: 'g14_myeot',
+    prompt: '전화번호가 몇 ______이에요?\n（電話號碼是幾號？）', options: ['번', '살', '몇', '뭐'], answer: '번',
+    explain: '번＝號，몇 번＝幾號；살 是歲。' },
+  { id: 'q1_4_f5', type: 'fill', kind: 'vocab', itemRef: 'v14_gong', grammarId: 'g14_sino',
+    prompt: '전화번호는 ______일공에 일이삼사에 오육칠팔이에요.\n（電話號碼是 010-1234-5678。）', options: ['공', '일', '하나', '십'], answer: '공',
+    explain: '唸電話號碼時 0 唸 공，010 唸 공일공。' },
+  { id: 'q1_4_f6', type: 'fill', kind: 'vocab', itemRef: 'v14_daseot', grammarId: 'g14_native',
+    prompt: '하나, 둘, 셋, 넷, ______!\n（一、二、三、四、五！）', options: ['다섯', '오', '여섯', '넷'], answer: '다섯',
+    explain: '固有數詞的 5 是 다섯；오 是漢字數詞的 5。' },
+  // 重組
+  { id: 'q1_4_o1', type: 'order', kind: 'sentence', itemRef: 'q1_4_o1', grammarId: 'g14_native',
+    prompt: '我二十二歲。', tokens: ['저는', '스물두', '살이에요.', '스물둘'], answerOrder: [['저는', '스물두', '살이에요.']],
+    explain: '둘（2）接量詞時變成 두：스물두 살。' },
+  { id: 'q1_4_o2', type: 'order', kind: 'sentence', itemRef: 'q1_4_o2', grammarId: 'g14_myeot',
+    prompt: '你幾歲？', tokens: ['몇', '살이에요?', '뭐'], answerOrder: [['몇', '살이에요?']],
+    explain: '問年齡用 몇 살，不是 뭐 살。' },
+  { id: 'q1_4_o3', type: 'order', kind: 'sentence', itemRef: 'q1_4_o3', grammarId: 'g14_myeot',
+    prompt: '電話號碼是幾號？', tokens: ['전화번호가', '몇', '번이에요?', '살이에요?'], answerOrder: [['전화번호가', '몇', '번이에요?']],
+    explain: '「幾號」是 몇 번；살 是「歲」。' },
+  { id: 'q1_4_o4', type: 'order', kind: 'sentence', itemRef: 'q1_4_o4', grammarId: 'g14_native',
+    prompt: '民秀二十歲。', tokens: ['민수', '씨는', '스무', '살이에요.', '스물'], answerOrder: [['민수', '씨는', '스무', '살이에요.']],
+    explain: '20 歲是 스무 살，스물 接量詞要縮短。' },
+  // 聽句子
+  { id: 'q1_4_l1', type: 'listenSentence', kind: 'listening', itemRef: 'q1_4_l1', grammarId: 'g14_native',
+    prompt: '스물한 살이에요.', say: '스물한 살이에요.',
+    options: ['二十一歲。', '二十歲。', '十一歲。', '二十二歲。'], answer: '二十一歲。',
+    explain: '스물한＝二十一（하나 縮成 한），살＝歲。' },
+  { id: 'q1_4_l2', type: 'listenSentence', kind: 'listening', itemRef: 'q1_4_l2', grammarId: 'g14_myeot',
+    prompt: '전화번호가 몇 번이에요?', say: '전화번호가 몇 번이에요?',
+    options: ['電話號碼是幾號？', '你幾歲？', '生日是哪一天？', '這是什麼？'], answer: '電話號碼是幾號？',
+    explain: '전화번호＝電話號碼，몇 번＝幾號。' },
+  { id: 'q1_4_l3', type: 'listenSentence', kind: 'listening', itemRef: 'q1_4_l3', grammarId: 'g14_sino',
+    prompt: '공일공에 오삼칠이에 구팔일사예요.', say: '공일공에 오삼칠이에 구팔일사예요.',
+    options: ['010-5372-9814', '010-5372-9841', '010-3572-9814', '010-5372-8914'], answer: '010-5372-9814',
+    explain: '一個數字一個數字聽：오삼칠이＝5372，구팔일사＝9814，「에」是中間的「-」。' },
+  { id: 'q1_4_l4', type: 'listenSentence', kind: 'listening', itemRef: 'q1_4_l4', grammarId: 'g14_native',
+    prompt: '아이는 네 살이에요.', say: '아이는 네 살이에요.',
+    options: ['孩子四歲。', '孩子三歲。', '孩子十歲。', '孩子四十歲。'], answer: '孩子四歲。',
+    explain: '넷（4）接量詞變成 네：네 살＝四歲。' },
+  // 回應
+  { id: 'q1_4_r1', type: 'reply', kind: 'sentence', itemRef: 'q1_4_r1', grammarId: 'g14_native',
+    prompt: '민수: 몇 살이에요?', say: '민수: 몇 살이에요?',
+    options: ['스물세 살이에요.', '스물셋 살이에요.', '이십삼 번이에요.', '네, 몇 살이에요.'], answer: '스물세 살이에요.',
+    explain: '셋 接量詞要變成 세：스물세 살。' },
+  { id: 'q1_4_r2', type: 'reply', kind: 'sentence', itemRef: 'q1_4_r2', grammarId: 'g14_sino',
+    prompt: '지민: 전화번호가 몇 번이에요?', say: '지민: 전화번호가 몇 번이에요?',
+    options: ['공일공에 칠칠팔삼에 일이삼사예요.', '스물다섯 살이에요.', '네, 전화번호예요.', '대만 사람이에요.'], answer: '공일공에 칠칠팔삼에 일이삼사예요.',
+    explain: '被問電話號碼，用漢字數詞一個一個唸，「-」唸 에。' },
+  { id: 'q1_4_r3', type: 'reply', kind: 'sentence', itemRef: 'q1_4_r3', grammarId: 'g14_myeot',
+    prompt: '지민: 저는 스물네 살이에요. 린 씨는요?', say: '지민: 저는 스물네 살이에요. 린 씨는요?',
+    options: ['저는 스물여섯 살이에요.', '저는 이십육 살이에요.', '저는 스물여섯 번이에요.', '네, 스물네 살이에요.'], answer: '저는 스물여섯 살이에요.',
+    explain: '「린 씨는요?」＝那小林呢？年齡用固有數詞＋살。' },
+]
+
+export const UNIT_1_4: Unit = {
+  id: 'u1-4', chapter: 1, no: 4, title: '數字、年齡與電話', titleEn: '몇 살이에요?', scene: '語言交換咖啡廳',
+  vocab, grammar, dialogue,
+  quickCheck: [questions[0], questions[1]],
+  questions,
+}
